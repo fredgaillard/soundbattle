@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOUND BATTLE</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <div class="login-box">
+      <em class="game-by">by VELUX</em>
+      <h1 class="game-logo">SOUND<br>BATTLE</h1>
+      <p class="login-subtitle">SYNTH FIRE MULTIJOUEUR</p>
+
+      <div class="login-form">
+        <label class="pixel-label">ENTREZ VOTRE NOM</label>
+        <input
+          type="text"
+          id="username-input"
+          class="pixel-input"
+          placeholder="SynthéPseudo"
+          maxlength="16"
+          autocomplete="off"
+        >
+
+        <label class="pixel-label">CHOISIR UN AVATAR</label>
+        <div class="avatar-upload-row">
+          <label for="avatar-upload" class="pixel-btn avatar-upload-btn">TÉLÉCHARGER</label>
+          <input type="file" id="avatar-upload" accept="image/*" style="display:none">
+          <div id="avatar-preview" class="avatar-preview">
+            <span class="avatar-placeholder">?</span>
+          </div>
+        </div>
+
+        <button id="join-btn" class="pixel-btn join-btn">REJOINDRE LA BATAILLE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" style="display:none">
+
+    <!-- LEFT: SYNTH PANEL -->
+    <div id="synth-panel">
+      <div class="panel-title">SYNTHÉTISEUR</div>
+
+      <!-- OSCILLATOR -->
+      <div class="synth-section">
+        <div class="section-label">OSCILLATEUR</div>
+        <div class="wave-buttons">
+          <button class="wave-btn active" data-wave="sine">
+            <canvas class="wave-icon" width="48" height="24"></canvas>
+            <span class="wave-label">SINUS</span>
+          </button>
+          <button class="wave-btn" data-wave="square">
+            <canvas class="wave-icon" width="48" height="24"></canvas>
+            <span class="wave-label">CARRÉ</span>
+          </button>
+          <button class="wave-btn" data-wave="sawtooth">
+            <canvas class="wave-icon" width="48" height="24"></canvas>
+            <span class="wave-label">SCIE</span>
+          </button>
+          <button class="wave-btn" data-wave="triangle">
+            <canvas class="wave-icon" width="48" height="24"></canvas>
+            <span class="wave-label">TRI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FRÉQUENCE -->
+      <div class="synth-section">
+        <div class="section-label">FRÉQUENCE: <span id="freq-display">440</span> Hz</div>
+        <input type="range" id="freq-slider" class="pixel-slider" min="80" max="2000" value="440" step="1">
+      </div>
+
+      <!-- DÉSACCORD -->
+      <div class="synth-section">
+        <div class="section-label">DÉSACCORD: <span id="detune-display">0</span> ct</div>
+        <input type="range" id="detune-slider" class="pixel-slider" min="-100" max="100" value="0" step="1">
+      </div>
+
+      <!-- ENVELOPPE -->
+      <div class="synth-section">
+        <div class="section-label">ENVELOPPE (ADSR)</div>
+        <div class="adsr-row">
+          <div class="adsr-col">
+            <label class="mini-label">ATT</label>
+            <input type="range" id="attack-slider" class="pixel-slider vertical-slider" min="0.001" max="2" value="0.01" step="0.001" orient="vertical">
+          </div>
+          <div class="adsr-col">
+            <label class="mini-label">DEC</label>
+            <input type="range" id="decay-slider" class="pixel-slider vertical-slider" min="0.001" max="2" value="0.15" step="0.001" orient="vertical">
+          </div>
+          <div class="adsr-col">
+            <label class="mini-label">SUS</label>
+            <input type="range" id="sustain-slider" class="pixel-slider vertical-slider" min="0" max="1" value="0.6" step="0.01" orient="vertical">
+          </div>
+          <div class="adsr-col">
+            <label class="mini-label">REL</label>
+            <input type="range" id="release-slider" class="pixel-slider vertical-slider" min="0.001" max="3" value="0.4" step="0.001" orient="vertical">
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTRE -->
+      <div class="synth-section">
+        <div class="section-label">FILTRE</div>
+        <select id="filter-type" class="pixel-select">
+          <option value="lowpass">PASSE-BAS</option>
+          <option value="highpass">PASSE-HAUT</option>
+          <option value="bandpass">PASSE-BANDE</option>
+          <option value="notch">COUPE-BANDE</option>
+        </select>
+        <div class="section-label" style="margin-top:6px">COUPURE</div>
+        <input type="range" id="filter-freq" class="pixel-slider" min="100" max="20000" value="3000" step="10">
+        <div class="section-label" style="margin-top:4px">RÉSONANCE</div>
+        <input type="range" id="filter-q" class="pixel-slider" min="0.1" max="30" value="1" step="0.1">
+      </div>
+
+      <!-- DISTORSION -->
+      <div class="synth-section">
+        <div class="section-label">DISTORSION</div>
+        <input type="range" id="dist-slider" class="pixel-slider" min="0" max="1" value="0" step="0.01">
+        <canvas id="dist-visualizer" width="160" height="30"></canvas>
+      </div>
+
+      <!-- LFO -->
+      <div class="synth-section">
+        <div class="section-label">LFO</div>
+        <div class="section-label" style="font-size:6px">VITESSE</div>
+        <input type="range" id="lfo-rate" class="pixel-slider" min="0.1" max="20" value="4" step="0.1">
+        <div class="section-label" style="font-size:6px">PROFONDEUR</div>
+        <input type="range" id="lfo-depth" class="pixel-slider" min="0" max="1" value="0" step="0.01">
+      </div>
+
+      <!-- VOLUME & DURÉE -->
+      <div class="synth-section">
+        <div class="section-label">VOLUME</div>
+        <input type="range" id="vol-slider" class="pixel-slider" min="0" max="1" value="0.7" step="0.01">
+        <div class="section-label" style="margin-top:6px">DURÉE (s)</div>
+        <input type="range" id="dur-slider" class="pixel-slider" min="0.1" max="3" value="0.5" step="0.1">
+      </div>
+
+      <!-- OSCILLOSCOPE -->
+      <div class="synth-section">
+        <div class="section-label">OSCILLOSCOPE</div>
+        <canvas id="oscilloscope" width="185" height="60"></canvas>
+      </div>
+
+      <!-- APERÇU -->
+      <div class="synth-section">
+        <button id="preview-btn" class="pixel-btn preview-btn">&#9654; APERÇU</button>
+      </div>
+    </div>
+
+    <!-- CENTER: MAP -->
+    <div id="map-container">
+      <div id="player-name-hud" class="player-hud"></div>
+      <canvas id="game-map"></canvas>
+    </div>
+
+    <!-- RIGHT: USERS PANEL -->
+    <div id="users-panel">
+      <div class="panel-title">JOUEURS</div>
+      <div id="users-list" class="users-list"></div>
+
+      <div class="panel-title" style="margin-top:12px">CIBLE</div>
+      <select id="target-select" class="pixel-select target-select">
+        <option value="">-- CHOISIR UNE CIBLE --</option>
+      </select>
+
+      <button id="attack-btn" class="pixel-btn attack-btn">&#9889; TIRER LE SON</button>
+
+      <div class="panel-title" style="margin-top:12px">STATS</div>
+      <div id="stats-panel" class="stats-panel">
+        <div class="stat-row"><span class="stat-label">EN LIGNE :</span> <span id="stat-online">0</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div id="notifications"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="synth.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
